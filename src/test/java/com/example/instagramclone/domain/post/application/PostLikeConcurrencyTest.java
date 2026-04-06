@@ -127,7 +127,7 @@ class PostLikeConcurrencyTest {
     // =========================================================================
 
     @Test
-//    @Disabled
+    @Disabled
     @DisplayName("[Step 1] 락 없음 — 100명 동시 좋아요 시 likeCount 유실 확인 (실패 예상)")
     void 락_없이_동시_좋아요_100개_요청() throws InterruptedException {
 
@@ -194,7 +194,7 @@ class PostLikeConcurrencyTest {
     // =========================================================================
 
     @Test
-    @Disabled("TODO Step 2: PostLikeService.toggleLike()에서 findById → findByIdWithLock 교체 후 이 어노테이션을 제거하세요.")
+//    @Disabled("TODO Step 2: PostLikeService.toggleLike()에서 findById → findByIdWithLock 교체 후 이 어노테이션을 제거하세요.")
     @DisplayName("[Step 2] 비관적 락 — 100명 동시 좋아요 시 likeCount = 100 (통과 예상)")
     void 비관적_락_적용_후_동시_좋아요_100개_요청() throws InterruptedException {
 
@@ -244,7 +244,7 @@ class PostLikeConcurrencyTest {
     // =========================================================================
 
     @Test
-    @Disabled("TODO Step 4: build.gradle Redisson 주석 해제 + toggleLikeWithRedisson() 구현 후 이 어노테이션을 제거하세요.")
+//    @Disabled("TODO Step 4: build.gradle Redisson 주석 해제 + toggleLikeWithRedisson() 구현 후 이 어노테이션을 제거하세요.")
     @DisplayName("[Step 4] Redisson 분산 락 — 100명 동시 좋아요 시 likeCount = 100 (통과 예상)")
     void Redisson_분산_락_적용_후_동시_좋아요_100개_요청() throws InterruptedException {
 

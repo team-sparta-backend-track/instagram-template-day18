@@ -56,6 +56,8 @@ public class FollowService {
     })
     @Transactional
     public FollowStatusResponse follow(Long loginMemberId, Long targetMemberId) {
+
+
         // fromMember = 로그인 유저(팔로우를 거는 사람)
         // JWT를 통과한 회원 ID이므로 비교적 신뢰할 수 있어 프록시로 받아 성능을 아낀다.
         Member loginMember = memberService.getReferenceById(loginMemberId);

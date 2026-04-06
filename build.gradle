@@ -83,8 +83,7 @@ dependencies {
     // ── Day 18: Redis 분산 락 — Redisson ────────────────────────────────────────
     // Redisson: Redis 분산 락(RLock), 분산 컬렉션 등 고수준 추상화를 제공하는 클라이언트.
     // SET NX EX + Lua 스크립트를 직접 구현하는 보일러플레이트를 대신 처리해 준다.
-    // TODO Day 18 Step 4: 아래 주석을 해제해서 Redisson을 활성화하세요.
-    // implementation 'org.redisson:redisson-spring-boot-starter:3.27.2'
+     implementation 'org.redisson:redisson-spring-boot-starter:3.27.2'
 
     // ── Day 17 Homework: Testcontainers Redis 통합 테스트 ──────────────────────
     // EmbeddedRedis 계열 라이브러리는 사실상 deprecated → Testcontainers 로 습관 잡기

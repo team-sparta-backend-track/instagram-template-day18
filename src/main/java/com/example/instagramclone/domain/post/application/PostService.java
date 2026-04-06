@@ -70,6 +70,7 @@ public class PostService {
     })
     @Transactional
     public Long create(PostCreateRequest request, List<MultipartFile> images, Long loginMemberId) throws IOException {
+
         // FK 연결만 필요하므로 Member 전체를 매번 조회하지 않고 참조 프록시를 받아 사용한다.
         Member writer = memberService.getReferenceById(loginMemberId);
 
