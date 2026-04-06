@@ -1,0 +1,56 @@
+# ================================================================
+# Docker 프로파일 설정 (docker compose로 앱 + Redis 함께 기동할 때)
+#
+# [핵심 포인트]
+#   Compose 네트워크 안에서는 서비스 이름(redis)이 곧 호스트명이다.
+#   IDE에서 앱을 직접 실행하는 local 프로파일(localhost:6379)과 다른 부분이 여기뿐이다.
+#
+# [참고] 두 프로파일의 Redis 호스트 비교
+#   application-local.yml  → host: localhost  (IDE 실행 시)
+#   application-docker.yml → host: redis      (Compose 실행 시, 서비스 이름 = 호스트)
+# ================================================================
+
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb;MODE=MySQL
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        format_sql: false
+        show_sql: false
+    defer-datasource-initialization: true
+
+  data:
+    redis:
+      # Compose 네트워크에서는 서비스 이름 'redis'가 호스트명으로 사용된다.
+      # docker-compose.yml 의 SPRING_DATA_REDIS_HOST 환경변수로 override 가능하다.
+      host: ${SPRING_DATA_REDIS_HOST:redis}
+      port: 6379
+      lettuce:
+        pool:
+          max-active: 8    # 풀에서 동시에 사용할 수 있는 최대 커넥션 수
+          max-idle: 8      # 풀에 유지할 최대 유휴 커넥션 수
+          min-idle: 1      # 풀에 최소한 유지할 유휴 커넥션 수
+
+logging:
+  level:
+    root: info
+    com:
+      example:
+        instagramclone: debug
+    org:
+      hibernate:
+        SQL: debug
+        type:
+          descriptor:
+            sql: trace
